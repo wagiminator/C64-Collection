@@ -132,7 +132,7 @@ All settings are collected in [config.h](https://github.com/wagiminator/C64-Coll
 
 |Setting|Default|Description|
 |:-|:-|:-|
-|PIN_POTX|P14|POTX line, must be P14 (T2/CAP1 of TIMER2)|
+|PIN_POTX|P14|POTX line, must be P14 (polled by an assembler loop)|
 |PIN_POTY|P15|POTY line, another pin of port 1|
 |PIN_LEFT, PIN_RIGHT|P16, P17|mouse buttons to FIRE and UP (open-drain)|
 |USBH_BUF_SIZE|128|buffer for the configuration descriptor of the mouse|

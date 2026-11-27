@@ -5,7 +5,7 @@
 #pragma once
 
 // Pin definitions
-#define PIN_POTX        P14       // POTX (control port pin 9 via 1k), must be P14 (CAP1)
+#define PIN_POTX        P14       // POTX (control port pin 9 via 1k), must be P14 (polled)
 #define PIN_POTY        P15       // POTY (control port pin 5 via 1k)
 #define PIN_LEFT        P16       // left mouse button  -> fire (control port pin 6)
 #define PIN_RIGHT       P17       // right mouse button -> up   (control port pin 1)
