@@ -110,7 +110,7 @@ msgtime   = time.time()
 
 while 1:
     data = tapebuddy.read(2)
-    if data:
+    if len(data) == 2:
         dataval = int.from_bytes(data, byteorder='little')
         #dataval = int(dataval * 0.985248 + 0.5)
         if dataval == 0:

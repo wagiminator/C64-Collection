@@ -66,6 +66,16 @@ class Adapter(Serial):
         else:
             self.write([0])
 
+    # Read size bytes (continue reading if the bytes arrive split, e.g. on Windows)
+    def read(self, size=1):
+        data = super().read(size)
+        while 0 < len(data) < size:
+            more = super().read(size - len(data))
+            if not more:
+                break
+            data += more
+        return data
+
     # Get a reply string from the adapter
     def getline(self):
         return self.readline().decode().rstrip('\r\n')

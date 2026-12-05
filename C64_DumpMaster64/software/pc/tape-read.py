@@ -103,7 +103,7 @@ msgtime   = time.time()
 
 while 1:
     data = dumpmaster.read(2)
-    if data:
+    if len(data) == 2:
         dataval = int.from_bytes(data, byteorder='little')
         if dataval == 0:
             break
