@@ -215,12 +215,17 @@ __bit IEC_writeBuffer(__xdata uint8_t* buf, uint8_t count) {
 // IEC Protocol Implementation - Fast Asynchronous IEC Data Transmissions
 // ===================================================================================
 
-// Read byte via fast IEC
+// Read byte via fast IEC (interrupts must be disabled by the caller!)
 uint8_t IEC_readAsynch(void) {
   uint8_t data = 0;                                 // preload data byte
+  uint8_t tlo = 0, thi = 0;                         // timeout counter (~25ms)
   T0_setperiod(8);                                  // set timer period to 8 floppy cycles
-  EA = 0;                                           // disable interrupts
-  while(IEC_CLK_isHigh());                          // wait for 'READY TO SEND BYTE'
+  while(IEC_CLK_isHigh()) {                         // wait for 'READY TO SEND BYTE'
+    if(--tlo) continue;                             // short loop for fast reaction
+    if(--thi) continue;
+    IEC_error = 1;                                  // timeout -> raise error flag
+    return 0;                                       // and return
+  }
   T0_start();                                       // start timer
   T0_waitperiod();                                  // wait 8 floppy cycles
   T0_waitperiod();                                  // wait 8 floppy cycles
@@ -235,7 +240,6 @@ uint8_t IEC_readAsynch(void) {
   T0_waitperiod();                                  // wait 8 floppy cycles
   if(IEC_CLK_isLow())  data |= 0b00000100;          // get data bit 2
   if(IEC_DATA_isLow()) data |= 0b00000001;          // get data bit 0
-  EA = 1;                                           // enable interrupts again
   T0_stop();                                        // stop timer
   while(IEC_CLK_isLow());                           // wait for CLK released
   return data;                                      // return received data byte

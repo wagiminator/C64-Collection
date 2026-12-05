@@ -1,6 +1,6 @@
 // ===================================================================================
 // Project:   DiskMaster64 - USB to Commodore Floppy Disk Drive Adapter
-// Version:   v1.2
+// Version:   v1.3
 // Year:      2022
 // Author:    Stefan Wagner
 // Github:    https://github.com/wagiminator
@@ -144,20 +144,34 @@ void IEC_readBlock(uint16_t cnt) {
   uint16_t len = cnt;                               // buffer length
   __xdata uint8_t* ptr = BUF_buffer;                // buffer pointer
   WDT_restart();                                    // restart watchdog
-  while(IEC_DATA_isHigh());                         // wait for 'READING BLOCK COMPLETE'
+  EA = 0;                                           // disable interrupts
+  while(IEC_DATA_isHigh()) {                        // wait for 'READING BLOCK COMPLETE'
+    EA = 1;                                         // handle pending interrupts
+    __asm__("nop");                                 // (EA=1 needs one more instruction)
+    EA = 0;                                         // disable interrupts again
+  }
   if(IEC_CLK_isLow()) {                             // 'READ ERROR' ?
+    EA = 1;                                         // enable interrupts
     CDC_writeflush(1);                              // send 'READ ERROR' to PC
     IEC_error = 1;                                  // raise IEC error flag
     while(IEC_CLK_isLow());                         // wait for line released
     return;                                         // return
   }
-  
-  CDC_writeflush(0);                                // send 'START SENDING BLOCK' to PC
-  do {                                              // transfer block data
+
+  // The drive sends the block without any handshake, so the adapter must not be
+  // interrupted (e.g. by USB) until the whole block is received. The block is sent
+  // to the PC afterwards.
+  do {                                              // receive block data
     data = IEC_readAsynch();                        // read data byte from IEC
     *ptr++ = data;                                  // write data byte to buffer
     if(cnt == 256) IEC_EOI = !data;                 // end of file flag
-  } while(--cnt);                                   // loop cnt times
+  } while(--cnt && !IEC_error);                     // loop cnt times or until timeout
+  EA = 1;                                           // enable interrupts again
+  if(IEC_error) {                                   // timeout while receiving?
+    CDC_writeflush(1);                              // send 'READ ERROR' to PC
+    return;                                         // return
+  }
+  CDC_writeflush(0);                                // send 'BLOCK RECEIVED' to PC
   ptr = BUF_buffer;                                 // reset buffer pointer
   while(len--) CDC_write(*ptr++);                   // send buffer to PC
   CDC_flush();                                      // flush CDC

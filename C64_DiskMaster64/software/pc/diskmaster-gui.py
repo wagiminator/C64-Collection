@@ -400,8 +400,8 @@ def diskRead():
                 errors += 1
             else:
                 f.write(block)
-            diskmaster.timeout = 1
             copied += 1
+        diskmaster.timeout = 1
         progress.setvalue(copied * 100 // allocated)
 
     # Finish all up
@@ -666,7 +666,7 @@ def diskVerify(filename, bamcopy, tracks):
             if not fblock == block:
                 errors += 1
             verified += 1
-            diskmaster.timeout = 1
+        diskmaster.timeout = 1
         progress.setvalue(verified * 100 // allocated)
         progress.setactivity('Verify disk image ...' +
                 '\nTrack: ' + str(track) + ' of ' + str(tracks) +
@@ -714,7 +714,6 @@ def loadFiles():
         diskmaster.timeout = 4
         while 1:
             block = diskmaster.getblock(256)
-            diskmaster.timeout = 1
             if not block:
                 f.close()
                 messagebox.showerror('Error', 'Failed to read from disk !')
@@ -725,6 +724,7 @@ def loadFiles():
                 f.write(block[2:block[1]+1])
                 break
             f.write(block[2:])
+        diskmaster.timeout = 1
 
         f.close()
         return 0
@@ -758,7 +758,6 @@ def loadFiles():
     diskmaster.timeout = 4
     while 1:
         block = diskmaster.getblock(256)
-        diskmaster.timeout = 1
         if not block:
             diskmaster.close()
             messagebox.showerror('Error', 'Failed to read directory !')
@@ -766,6 +765,7 @@ def loadFiles():
         blocks += block
         if block[0] == 0:
             break
+    diskmaster.timeout = 1
 
     directory = Dir(blocks)
 

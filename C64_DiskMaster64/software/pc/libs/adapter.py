@@ -56,6 +56,13 @@ class Adapter(Serial):
                     break
                 self.close()
 
+    # Set read timeout only if it changes (on Windows, every change reconfigures the
+    # serial port, which interrupts the USB communication with the adapter)
+    @Serial.timeout.setter
+    def timeout(self, value):
+        if value != self._timeout:
+            Serial.timeout.fset(self, value)
+
     # Send a command to the adapter
     def sendcommand(self, cmd, argbytes = None):
         self.write(cmd.encode())

@@ -83,7 +83,6 @@ def readFile(fileindex):
     diskmaster.timeout = 4
     while 1:
         block = diskmaster.getblock(256)
-        diskmaster.timeout = 1
         if not block:
             f.close()
             diskmaster.close()
@@ -95,6 +94,7 @@ def readFile(fileindex):
             f.write(block[2:block[1]+1])
             break
         f.write(block[2:])
+    diskmaster.timeout = 1
 
     duration = time.time() - starttime
     f.close()
@@ -153,13 +153,13 @@ if diskmaster.startfastload(18, 0) > 0:
 diskmaster.timeout = 4
 while 1:
     block = diskmaster.getblock(256)
-    diskmaster.timeout = 1
     if not block:
         diskmaster.close()
         raise AdpError('Failed to read directory')
     blocks += block
     if block[0] == 0:
         break
+diskmaster.timeout = 1
 
 directory = Dir(blocks)
 

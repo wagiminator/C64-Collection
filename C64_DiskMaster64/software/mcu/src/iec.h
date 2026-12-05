@@ -60,5 +60,5 @@ __bit IEC_sendStr(__xdata uint8_t* str);                      // Write a string 
 __bit IEC_writeBuffer(__xdata uint8_t* buf, uint8_t count);   // Send buffer via IEC bus
 
 // IEC Protocol Implementation - Fast Asynchronous IEC Data Transmissions
-uint8_t IEC_readAsynch(void);         // Read byte via fast IEC
+uint8_t IEC_readAsynch(void);         // Read byte via fast IEC (call with interrupts disabled)
 void IEC_writeAsynch(uint8_t data);   // Write byte via fast IEC

@@ -183,7 +183,7 @@ for track in range(1, tracks + 1):
             copied += 1
         sys.stdout.write(''.join(trackline))
         sys.stdout.flush()
-        diskmaster.timeout = 1
+    diskmaster.timeout = 1
     print('')
 
 
