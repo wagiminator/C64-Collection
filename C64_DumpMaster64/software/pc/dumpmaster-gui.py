@@ -1078,18 +1078,22 @@ def tapeWrite():
             packsize = response[0]
             if packsize == 0:
                 break
+            # Collect the requested data and send it at once (a single write per pulse
+            # is too slow on Windows and causes buffer underruns)
+            packet = bytearray()
             if tcount <= 0:
-                dumpmaster.write(b'\x00\x00')
+                packet += b'\x00\x00'
             while packsize > 0 and tcount > 0:
                 data = t.read(2)
                 tcount -= 2
-                dumpmaster.write(data)
+                packet += data
                 packsize -= 2
                 checksum += data[0]
                 checksum += data[1]
                 if packsize > 0 and tcount <= 0:
-                    dumpmaster.write(b'\x00\x00')
+                    packet += b'\x00\x00'
                 checksum %= 65536
+            dumpmaster.write(packet)
             progress.setvalue((datasize - tcount) * 100 // datasize)
 
     testsum  = int.from_bytes(dumpmaster.read(2), byteorder='little')
