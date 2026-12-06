@@ -1,6 +1,6 @@
 // ===================================================================================
 // Project:   TapeBuddy64 - Connect your Commodore Datasette to a PC
-// Version:   v1.1
+// Version:   v1.2
 // Year:      2021
 // Author:    Stefan Wagner
 // Github:    https://github.com/wagiminator
