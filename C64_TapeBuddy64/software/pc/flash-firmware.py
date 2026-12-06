@@ -44,6 +44,7 @@ FIRMWARE_FUSES = {0:0x00, 1:0x00, 2:0x01, 4:0x00, 5:0xC5, 6:0x04, 7:0x00, 8:0x00
 parser = argparse.ArgumentParser(description="Flash firmware for the TapeBuddy64 adapter.")
 parser.add_argument(
     'firmware', 
+    nargs='?',
     type=str, 
     default='libs/firmware.bin', 
     help='Path to the firmware binary file (default: libs/firmware.bin)'
