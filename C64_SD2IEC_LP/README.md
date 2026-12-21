@@ -196,7 +196,7 @@ Programs are started as if you had typed `LOAD"NAME",8,1` and `RUN`. If a progra
 
 **Copying disks with F7.** Connect a 1541 (or 1571) with a different device address to the bus. Select a D64 image in FB and press <kbd>F7</kbd>: after you have entered the address of the floppy drive, the image is written track by track to the disk in the floppy drive. If anything else is selected, F7 reads the floppy disk into a new image file (FB asks for its name and adds ".D64"). This way you can bring your old disks to the SD card and back, without a PC. On the PC, the same can be done with the adapters of the [C64-Collection](https://github.com/wagiminator/C64-Collection) and the [C64 Disk Transfer Web App](https://wagiminator.github.io/apps/d64-transfer/) (see below).
 
-The source code [software/fb/fb.asm](https://github.com/wagiminator/C64-Collection/blob/master/C64_SD2IEC_LP/software/fb/fb.asm) is written for 64tass and can also be assembled, run and debugged in the browser with the [C64 Assembler Web App](https://wagiminator.github.io/apps/c64-assembler/).
+The source code [software/fb/fb.asm](https://github.com/wagiminator/C64-Collection/blob/master/C64_SD2IEC_LP/software/fb/fb.asm) is written for 64tass and can also be assembled, run and debugged in the browser with the [C64 Assembler Web App](https://wagiminator.github.io/apps/c64-assembler/) or its [native version](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Assembler) for Windows, Linux and macOS.
 
 ## Loading without the Browser
 - `LOAD"$",8` and `LIST`: show the current folder or disk image.
@@ -256,7 +256,7 @@ JiffyDOS and the supported fast loaders are detected automatically, nothing need
 - **Cartridges:** [EPYX FastLoad](https://github.com/wagiminator/C64-Collection/tree/master/C64_Cartridge_FreeLoad) (and its clone FreeLoad), Final Cartridge III, Action Replay 6 (1581 mode), EXOS.
 - **Programs:** GEOS and Wheels, Turbodisk, and games with DreamLoad, ULoad Model 3, GI Joe, Nippon, Maniac Mansion/Zak McKracken, N0stalgia or Sam's Journey loaders.
 
-Programs with other loaders report the error 98 (UNKNOWN DRIVECODE) and usually hang. For these, look for a "one file" version (PRG) of the program, use the [C64 Packer Web App](https://wagiminator.github.io/apps/c64-packer/) to pack a program into a single self-starting PRG file, or use a real 1541.
+Programs with other loaders report the error 98 (UNKNOWN DRIVECODE) and usually hang. For these, look for a "one file" version (PRG) of the program, use the [C64 Packer](https://wagiminator.github.io/apps/c64-packer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Packer)) to pack a program into a single self-starting PRG file, or use a real 1541.
 
 ## Programs to Start With
 The [C64-Games](https://github.com/wagiminator/C64-Games) repository contains original games for the C64, each of them also as a single PRG file that loads fine from the SD2IEC (their D64 images use a fast loader with drive code, which the SD2IEC cannot execute). Copy the PRG files to the card and start them with FB. The "play" links start a game in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/), so you can try it in the browser first.
@@ -277,21 +277,21 @@ The [C64-Games](https://github.com/wagiminator/C64-Games) repository contains or
 
 More games and demos can be found at [c64games.de](https://www.c64games.de/) and [csdb.dk](https://csdb.dk/).
 
-## Useful Web Apps
-These apps run in the browser without installation and help to prepare the content of the card:
+## Useful Apps
+These apps run in the browser without installation and help to prepare the content of the card. Except for the AVR ISP Programmer, they are also available as native apps for Windows, Linux and macOS in the [C64-Tools](https://github.com/wagiminator/C64-Tools) collection:
 
-|Web App|Use with the SD2IEC|
-|:-|:-|
-|[C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/)|try PRG files and disk images before copying them to the card|
-|[C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/)|create and edit D64 images: add and remove files, arrange the directory|
-|[C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/)|look into a D64 image, down to every track and sector|
-|[C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/)|read real floppies into D64 images and write images back (with the adapters below)|
-|[C64 Packer](https://wagiminator.github.io/apps/c64-packer/)|pack programs into single, self-starting PRG files that load faster|
-|[C64 Assembler](https://wagiminator.github.io/apps/c64-assembler/)|write your own programs, e.g. modify FB|
-|[AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/)|flash the firmware and set the fuses|
+|Web App|Native app|Use with the SD2IEC|
+|:-|:-|:-|
+|[C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Emulator)|try PRG files and disk images before copying them to the card|
+|[C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Editor)|create and edit D64 images: add and remove files, arrange the directory|
+|[C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Viewer)|look into a D64 image, down to every track and sector|
+|[C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer)|read real floppies into D64 images and write images back (with the adapters below)|
+|[C64 Packer](https://wagiminator.github.io/apps/c64-packer/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Packer)|pack programs into single, self-starting PRG files that load faster|
+|[C64 Assembler](https://wagiminator.github.io/apps/c64-assembler/)|[Windows, Linux, macOS](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Assembler)|write your own programs, e.g. modify FB|
+|[AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/)|–|flash the firmware and set the fuses|
 
 ## Reading and Writing Floppy Disks on the PC
-Your old disks can be turned into D64 images for the SD2IEC (and images written back to real disks) with a 1541 floppy drive and one of these USB adapters from the [C64-Collection](https://github.com/wagiminator/C64-Collection). The [C64 Disk Transfer Web App](https://wagiminator.github.io/apps/d64-transfer/) works with the first three directly in the browser:
+Your old disks can be turned into D64 images for the SD2IEC (and images written back to real disks) with a 1541 floppy drive and one of these USB adapters from the [C64-Collection](https://github.com/wagiminator/C64-Collection). The [C64 Disk Transfer Web App](https://wagiminator.github.io/apps/d64-transfer/) and its [native version](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer) for Windows, Linux and macOS work with the first three:
 
 |Adapter|Description|
 |:-|:-|
@@ -311,7 +311,7 @@ Without a PC, FB copies disks between the SD2IEC and a floppy drive at the C64 (
 2. [Original sd2iec Firmware by Ingo Korb](https://www.sd2iec.de) (GPL v2; this firmware is based on it and uses the same license)
 3. [sd2iec Manual (original firmware)](https://www.sd2iec.de/sd2iec.html), [C64 OS SD2IEC Documentation](http://www.c64os.com/post/sd2iecdocumentation)
 4. [MCU Templates](https://github.com/wagiminator/MCU-Templates)
-5. [Web Apps: C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/), [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/), [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), [C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/), [C64 Packer](https://wagiminator.github.io/apps/c64-packer/), [C64 Assembler](https://wagiminator.github.io/apps/c64-assembler/), [AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/)
+5. [Web Apps: C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/), [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/), [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), [C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/), [C64 Packer](https://wagiminator.github.io/apps/c64-packer/), [C64 Assembler](https://wagiminator.github.io/apps/c64-assembler/), [AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/); native apps: [C64-Tools](https://github.com/wagiminator/C64-Tools)
 6. [C64-Collection: DiskBuddy64, DiskMaster64, DumpMaster64, xu1541, FreeLoad](https://github.com/wagiminator/C64-Collection)
 7. [MCU-Flash-Tools: avrprog.py](https://github.com/wagiminator/MCU-Flash-Tools/blob/main/avrprog.py)
 8. [AVR-Programmer](https://github.com/wagiminator/AVR-Programmer)

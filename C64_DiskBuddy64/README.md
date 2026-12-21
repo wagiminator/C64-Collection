@@ -40,7 +40,7 @@ For a more detailed explanation of some functional principle, I recommend Michae
 The DiskBuddy64 adapter bridges the gap between your PC and the Commodore 1541 floppy disk drives. It communicates with the floppy disk drive via bit banging of the IEC protocol and with the PC via the integrated USB-to-serial converter. The adapter also supports the proprietary protocol for faster data transmission. It essentially provides the basic functions of the IEC protocol in such a way that they can be called up from the PC using serial commands via USB. The source codes of the firmware can be found in the software/avr/ folder.
 
 ## PC
-The Python scripts provide the user interface on the PC. These control the adapter and thus the floppy disk drive via USB. Both command line tools and a simple graphical user interface are available. The Python scripts can be found in the software/pc/ folder. There is also a [Web App](https://wagiminator.github.io/apps/d64-transfer/).
+The Python scripts provide the user interface on the PC. These control the adapter and thus the floppy disk drive via USB. Both command line tools and a simple graphical user interface are available. The Python scripts can be found in the software/pc/ folder. There is also a [Web App](https://wagiminator.github.io/apps/d64-transfer/) and a [native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer) for Windows, Linux and macOS.
 
 ## D64 File Format
 DiskBuddy64 uses the D64 format to read or create disk images. The structure of a D64 file can be found [here](http://unusedino.de/ec64/technical/formats/d64.html). The D64 format is supported by all C64 emulators as well as by [SD2IEC](https://github.com/wagiminator/C64-Collection/tree/master/C64_SD2IEC_LP) and Pi1541.
@@ -86,10 +86,10 @@ Windows users may also need to install a [driver](http://www.wch.cn/download/CH3
 - Connect the adapter to your Commodore 1541(II) floppy disk drive via an IEC cable.
 - Connect the adapter to your PC via a USB cable.
 - Switch on your floppy disk drive.
-- Use the provided Python scripts in the software/pc/ folder or the [web app](https://wagiminator.github.io/apps/d64-transfer/) on your PC.
+- Use the provided Python scripts in the software/pc/ folder or the [web app](https://wagiminator.github.io/apps/d64-transfer/) or the [native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer) on your PC.
 
 ## Web App
-The easiest way to access your floppy disk drive is by using the [Web App](https://wagiminator.github.io/apps/d64-transfer/). This only works in Chrome, Edge, or Opera browsers on a desktop PC.
+The easiest way to access your floppy disk drive is by using the [Web App](https://wagiminator.github.io/apps/d64-transfer/). This only works in Chrome, Edge, or Opera browsers on a desktop PC. A native version for Windows, Linux and macOS, which needs no browser, is the [C64 Disk Transfer app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer) of the [C64-Tools](https://github.com/wagiminator/C64-Tools) collection.
 
 ## Graphical Front End
 - Execute the respective Python script on your PC: `python diskbuddy-gui.py`.
@@ -192,7 +192,7 @@ python flash-firmware.py
 ```
 
 ## Working with D64 Files
-There are numerous applications to create and modify D64 image files and add or delete PRG files yourself. The whole thing is very quick and easy, for example with [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/). As a web application, it is platform-independent and requires no installation. With [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), you can even visualize the image of the diskette - very cool!
+There are numerous applications to create and modify D64 image files and add or delete PRG files yourself. The whole thing is very quick and easy, for example with [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/). As a web application, it is platform-independent and requires no installation. With [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), you can even visualize the image of the diskette - very cool! Both are also available as native apps for Windows, Linux and macOS: [C64 Disk Editor](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Editor) and [C64 Disk Viewer](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Viewer).
 
 ![DumpMaster64_output.png](https://raw.githubusercontent.com/wagiminator/C64-Collection/master/C64_DumpMaster64/documentation/DumpMaster64_output.png)
 
@@ -201,9 +201,9 @@ If you are looking for a command line tool for working with D64 files, [cc1541](
 # References, Links and Notes
 1. [SD2IEC Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_SD2IEC_LP)
 2. [XU1541 Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_xu1541)
-3. [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/)
-4. [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/)
-5. [C64 Disk Transfer](https://wagiminator.github.io/apps/tap-transfer/)
+3. [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Viewer))
+4. [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Editor))
+5. [C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer))
 6. [Michael Steil: Commodore Peripheral Bus](https://www.pagetable.com/?p=1018)
 7. [Michael Steil: A 256 Byte Autostart Fast Loader](https://www.pagetable.com/?p=568)
 8. [Michael Steil: Ultimate Commodore 1541 Drive Talk](https://youtu.be/_1jXExwse08)

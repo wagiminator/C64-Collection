@@ -74,10 +74,10 @@ Windows users may also need to install a [driver](http://www.wch.cn/download/CH3
 - Connect the adapter to your Datasette and/or your floppy disk drive(s).
 - Connect the adapter to a USB port of your PC.
 - Switch on your floppy disk drive(s) if connected.
-- Use the provided Python scripts in the software/pc/ folder on your PC or the web apps.
+- Use the provided Python scripts in the software/pc/ folder on your PC, the web apps or the native apps.
 
 ## Web Apps
-The easiest way to access your floppy disk drive is by using the [C64 Disk Transfer Web App](https://wagiminator.github.io/apps/d64-transfer/). For the datasette use the [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/). Both web apps only work in Chrome, Edge, or Opera browsers on a desktop PC.
+The easiest way to access your floppy disk drive is by using the [C64 Disk Transfer Web App](https://wagiminator.github.io/apps/d64-transfer/). For the datasette use the [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/). Both web apps only work in Chrome, Edge, or Opera browsers on a desktop PC. Native versions for Windows, Linux and macOS, which need no browser, are part of the [C64-Tools](https://github.com/wagiminator/C64-Tools) collection: [C64 Disk Transfer](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer) and [C64 Tape Transfer](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer).
 
 ## Graphical User Interface
 - Execute the respective Python script on your PC: `python dumpmaster-gui.py`.
@@ -202,7 +202,7 @@ python flash-firmware.py
 |BUSY|Steady: device is accessing a disk or cassette<br>Flashing: device waits for the prompted key on the Datasette being pressed|
 
 ## Working with D64 Files
-There are numerous applications to create and modify D64 image files and add or delete PRG files yourself. The whole thing is very quick and easy, for example with [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/). As a web application, it is platform-independent and requires no installation. With [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), you can even visualize the image of the diskette - very cool!
+There are numerous applications to create and modify D64 image files and add or delete PRG files yourself. The whole thing is very quick and easy, for example with [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/). As a web application, it is platform-independent and requires no installation. With [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/), you can even visualize the image of the diskette - very cool! Both are also available as native apps for Windows, Linux and macOS: [C64 Disk Editor](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Editor) and [C64 Disk Viewer](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Viewer).
 
 ![DumpMaster64_output.png](https://raw.githubusercontent.com/wagiminator/C64-Collection/master/C64_DumpMaster64/documentation/DumpMaster64_output.png)
 
@@ -218,7 +218,7 @@ If you want to convert the TAP file into a WAV audio file, then use the followin
 `tapclean -wav outputfile.tap`
 There is also a graphical [front end](https://www.luigidifraia.com/software/) for TAPClean.
 
-The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) also provide some basic methods for cleaning TAP files.
+The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) and its [native version](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer) also provide some basic methods for cleaning TAP files.
 
 ## Datasette Head Alignment
 If you have problems loading programs from tape, the azimuth of the tape head may be out of position. Before setting the azimuth, however, all other causes of error should be ruled out. Try other cassettes first, as the tapes will age over time and the signals will weaken. Also clean the connector contacts with contact cleaner and the read head with isopropyl alcohol. If it still doesn't work, it's time for the screwdriver.
@@ -239,10 +239,10 @@ To make the azimuth setting, there is a tiny screw hole above the rewind button 
 3. [SD2IEC Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_SD2IEC_LP)
 4. [XU1541 Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_xu1541)
 5. [Tapuino Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_Tapuino)
-6. [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/)
-7. [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/)
-8. [C64 Disk Transfer](https://wagiminator.github.io/apps/tap-transfer/)
-9. [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/)
+6. [C64 Disk Viewer](https://wagiminator.github.io/apps/d64-viewer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Viewer))
+7. [C64 Disk Editor](https://wagiminator.github.io/apps/d64-editor/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Editor))
+8. [C64 Disk Transfer](https://wagiminator.github.io/apps/d64-transfer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_D64Transfer))
+9. [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer))
 10. [Immers/Neufeld/Moser: D64 File Format](http://unusedino.de/ec64/technical/formats/d64.html)
 11. [Schepers/Sundell/Brenner: TAP File Format](https://ist.uwaterloo.ca/~schepers/formats/TAP.TXT)
 12. [Michael Steil: Commodore Peripheral Bus](https://www.pagetable.com/?p=1018)

@@ -178,7 +178,7 @@ The games of the [C64-Games](https://github.com/wagiminator/C64-Games) repositor
 ![TapeBuddy64_gui2.jpg](https://raw.githubusercontent.com/wagiminator/C64-Collection/master/C64_TapeBuddy64/documentation/TapeBuddy64_gui2.jpg)
 
 ## Web App
-The easiest way to access your datasette is by using the [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/). It only works in Chrome, Edge, or Opera browsers on a desktop PC.
+The easiest way to access your datasette is by using the [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/). It only works in Chrome, Edge, or Opera browsers on a desktop PC. A native version for Windows, Linux and macOS, which needs no browser, is the [C64 Tape Transfer app](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer) of the [C64-Tools](https://github.com/wagiminator/C64-Tools) collection.
 
 ## Status LEDs
 |LED|Description|
@@ -197,7 +197,7 @@ If you want to convert the TAP file into a WAV audio file, then use the followin
 `tapclean -wav outputfile.tap`
 There is also a graphical [front end](https://www.luigidifraia.com/software/) for TAPClean.
 
-The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) also provide some basic methods for cleaning TAP files.
+The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) and its [native version](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer) also provide some basic methods for cleaning TAP files.
 
 ## Datasette Head Alignment
 If you have problems loading programs from tape, the azimuth of the tape head may be out of position. Before setting the azimuth, however, all other causes of error should be ruled out. Try other cassettes first, as the tapes will age over time and the signals will weaken. Also clean the connector contacts with contact cleaner and the read head with isopropyl alcohol. If it still doesn't work, it's time for the screwdriver.
@@ -216,7 +216,7 @@ To make the azimuth setting, there is a tiny screw hole above the rewind button 
 1. [TapeDump64 Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_TapeDump64)
 2. [TrueTape64 Project](https://github.com/francescovannini/truetape64)
 3. [Tapuino Project](https://github.com/wagiminator/C64-Collection/tree/master/C64_Tapuino)
-4. [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/)
+4. [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer))
 5. [How Commodore Tapes Work](https://wav-prg.sourceforge.io/tape.html)
 6. [How TurboTape Works](https://www.atarimagazines.com/compute/issue57/turbotape.html)
 7. [Analyzing C64 Tape Loaders](https://github.com/binaryfields/zinc64/blob/master/doc/Analyzing%20C64%20tape%20loaders.txt)

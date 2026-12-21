@@ -88,7 +88,7 @@ Install the [Arduino IDE](https://www.arduino.cc/en/software) if you haven't alr
 - Make sure you have installed the correct firmware for your C64 input device.
 - Connect your C64 input device via the 9-pin connector to the board.
 - Connect the board via USB to your PC. It should be detected as a HID device.
-- Now you can use your good old joystick with emulators, e.g. to play the games of the [C64-Games](https://github.com/wagiminator/C64-Games) repository in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/).
+- Now you can use your good old joystick with emulators, e.g. to play the games of the [C64-Games](https://github.com/wagiminator/C64-Games) repository in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/) or the [native C64 Emulator](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Emulator) for Windows, Linux and macOS.
 
 ![C64_Joystick_Adapter_pic3.jpg](https://raw.githubusercontent.com/wagiminator/C64-Collection/master/C64_Joystick_Adapter/documentation/C64_Joystick_Adapter_pic3.jpg)
 

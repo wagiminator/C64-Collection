@@ -9,7 +9,7 @@ Most 512k (E)EPROMs should work. They usually have one of the following identifi
 # Creating your own Cartridge from PRG Files
 You can create a games/software collection with a selection menu on a single cartridge using the [MagicDesk Cartridge Generator](https://bitbucket.org/zzarko/magic-desk-cartridge-generator/src/master/) software by Zzarko. You can also create a cartridge with just one game/program without a menu using the [Single PRG Cartridge Generator](https://github.com/Feandreu/mdeskcrtgenfsp) software by Feandreu. How it works is explained on the respective website. A BIN file containing the image for the cartridge is created in each case.
 
-An easier way to create your own cartridge is by using the [Web App](https://wagiminator.github.io/apps/cart-builder/).
+An easier way to create your own cartridge is by using the [Web App](https://wagiminator.github.io/apps/cart-builder/) or the [native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_CartBuilder) for Windows, Linux and macOS.
 
 The games of the [C64-Games](https://github.com/wagiminator/C64-Games) repository are also available as ready-to-burn 64 KB Magic Desk BIN files. You can also put their PRG files together with other programs on one cartridge using the web app.
 
@@ -41,7 +41,7 @@ In contrast to EEPROMS (Electrically Erasable Programmable Read-only Memory), EP
 1. [Original Hardware by Marko Šolajić](https://github.com/msolajic/c64-magic-desk-512k)
 2. [Original Software by Zzarko](https://bitbucket.org/zzarko/magic-desk-cartridge-generator/src/master/)
 3. [Single PRG Modification by Feandreu](https://github.com/Feandreu/mdeskcrtgenfsp)
-4. [Cartridge Builder Web App](https://wagiminator.github.io/apps/cart-builder/)
+4. [Cartridge Builder Web App](https://wagiminator.github.io/apps/cart-builder/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_CartBuilder))
 5. [XGecu Programmer Web App](https://wagiminator.github.io/apps/tinypro/)
 6. [tinypro Python Tool](https://pypi.org/project/tinypro/)
 7. [minipro Software](https://gitlab.com/DavidGriffith/minipro/)

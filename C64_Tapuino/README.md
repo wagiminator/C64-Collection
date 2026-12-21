@@ -126,7 +126,7 @@ The reels turn while the computer runs the motor, the tape moves from the left t
 The machine (C64, VIC-20, C16/Plus/4) and video standard (PAL, NTSC) are taken from the header of the TAP file, so all files play at the right speed. Turbo loaders work as well, since the Tapuino reproduces the exact pulse lengths of the TAP file.
 
 ## TAP Files to Start With
-The [C64-Games](https://github.com/wagiminator/C64-Games) repository contains original games for the C64, each of them also as a TAP file with a turbo loader. Copy them to the SD card and load them with the Tapuino. The "play" links start a game in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/), so you can try it in the browser first.
+The [C64-Games](https://github.com/wagiminator/C64-Games) repository contains original games for the C64, each of them also as a TAP file with a turbo loader. Copy them to the SD card and load them with the Tapuino. The "play" links start a game in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/), so you can try it in the browser first (or in the [native C64 Emulator](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Emulator) for Windows, Linux and macOS).
 
 |Game|Genre|TAP file|Browser|
 |:-|:-|:-|:-|
@@ -158,7 +158,7 @@ The C64 Emulator Web App also opens any other TAP file (and the recordings of th
 - Enter "SAVE" (or "SAVE "NAME"") on the computer and confirm with RETURN.
 - The status shows the recorded kilobytes. The recording ends automatically a few seconds after the computer has stopped the motor (see settings), or when you press SELECT or BACK.
 
-The recordings are stored in the folder "RECORD" on the SD card and can be loaded from there like any other TAP file. On the PC, they can be checked in the [C64 Emulator Web App](https://wagiminator.github.io/apps/c64-emulator/), viewed and cleaned up in the [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) or written to a real cassette (see below).
+The recordings are stored in the folder "RECORD" on the SD card and can be loaded from there like any other TAP file. On the PC, they can be checked in the [C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Emulator)), viewed and cleaned up in the [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/) ([native app](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer)) or written to a real cassette (see below).
 
 ## Settings
 |Setting|Values|Description|
@@ -172,12 +172,12 @@ The recordings are stored in the folder "RECORD" on the SD card and can be loade
 The settings are stored when you leave the menu with BACK.
 
 ## Converting Programs to TAP Format
-Not every program can be found in TAP format, but programs in other formats can be converted to TAP. The quickest way is the [C64 Packer Web App](https://wagiminator.github.io/apps/c64-packer/): open a PRG file, choose the tape image with a fast loader and save it as a .tap file. The program is packed (Exomizer or TSCrunch), loads about eight times faster than with the normal ROM loader and starts by itself after LOAD.
+Not every program can be found in TAP format, but programs in other formats can be converted to TAP. The quickest way is the [C64 Packer Web App](https://wagiminator.github.io/apps/c64-packer/) or its [native version](https://github.com/wagiminator/C64-Tools/tree/main/C64_C64Packer): open a PRG file, choose the tape image with a fast loader and save it as a .tap file. The program is packed (Exomizer or TSCrunch), loads about eight times faster than with the normal ROM loader and starts by itself after LOAD.
 
 Alternatively, the small Windows program [WAV-PRG](http://wav-prg.sourceforge.net/wavprg.html) enables PRG, P00- and T64 files to be converted into TAP format. After opening the program, choose the second option "Convert a PRG, P00 or T64 to a sound or TAP or WAV" and click "OK". Now select the machine for which the file is to be converted from the drop-down menu, e.g. C64 PAL and click "OK". Now select the file to be converted. That's it, the TAP file is now ready for use with the Tapuino.
 
 ## Dumping Tapes from your old Datasette
-If you still have old tapes and a Commodore Datasette, you can turn them into TAP files and play them with the Tapuino. The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) reads a cassette into a TAP file directly in the browser, shows every pulse and cleans up worn recordings. It works with these adapters from the [C64-Collection](https://github.com/wagiminator/C64-Collection), which connect a Datasette to the PC via USB:
+If you still have old tapes and a Commodore Datasette, you can turn them into TAP files and play them with the Tapuino. The [C64 Tape Transfer Web App](https://wagiminator.github.io/apps/tap-transfer/) reads a cassette into a TAP file directly in the browser, shows every pulse and cleans up worn recordings; the [native C64 Tape Transfer](https://github.com/wagiminator/C64-Tools/tree/main/C64_TapTransfer) does the same without a browser on Windows, Linux and macOS. It works with these adapters from the [C64-Collection](https://github.com/wagiminator/C64-Collection), which connect a Datasette to the PC via USB:
 
 |Adapter|Read tapes|Write tapes|
 |:-|:-|:-|
@@ -191,7 +191,7 @@ The other way round works as well: TAP files, e.g. recordings of the Tapuino, ca
 1. [Original Tapuino by Sweetlilmre](https://github.com/sweetlilmre/tapuino)
 2. [Tapuino Tutorial (german)](https://www.mingos-commodorepage.com/tutorials/c64tapuino.php?title=Der%20Tapuino%20im%20Selbstbau)
 3. [MCU Templates](https://github.com/wagiminator/MCU-Templates)
-4. [Web Apps: C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/), [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/), [C64 Packer](https://wagiminator.github.io/apps/c64-packer/), [AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/)
+4. [Web Apps: C64 Emulator](https://wagiminator.github.io/apps/c64-emulator/), [C64 Tape Transfer](https://wagiminator.github.io/apps/tap-transfer/), [C64 Packer](https://wagiminator.github.io/apps/c64-packer/), [AVR ISP Programmer](https://wagiminator.github.io/apps/avrisp/); native apps: [C64-Tools](https://github.com/wagiminator/C64-Tools)
 5. [C64-Collection: TapeBuddy64, TapeDump64, DumpMaster64](https://github.com/wagiminator/C64-Collection)
 6. [MCU-Flash-Tools: avrprog.py](https://github.com/wagiminator/MCU-Flash-Tools/blob/main/avrprog.py)
 7. [AVR-Programmer](https://github.com/wagiminator/AVR-Programmer)
